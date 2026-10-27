@@ -1,4 +1,4 @@
-const CACHE_NAME = 'uebungsheld-v1';
+const CACHE_NAME = 'uebungsheld-v2';
 const ASSETS = [
   './uebungsheld_v3.html',
   'https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap',
