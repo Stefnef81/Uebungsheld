@@ -1,20 +1,28 @@
-const CACHE_NAME = 'uebungsheld-v2';
+const CACHE_NAME = 'uebungsheld-v4';
 const ASSETS = [
-  './uebungsheld_v3.html',
-  'https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800;900&display=swap',
-  'https://cdn.jsdelivr.net/npm/abcjs@6.4.3/dist/abcjs-basic-min.js'
+  './',
+  './index.html',
+  './manifest.json',
+  './fonts/fonts.css',
+  './fonts/fredoka-one-latin-400-normal.woff2',
+  './fonts/nunito-latin-400-normal.woff2',
+  './fonts/nunito-latin-700-normal.woff2',
+  './fonts/nunito-latin-800-normal.woff2',
+  './fonts/nunito-latin-900-normal.woff2',
+  './libs/abcjs-basic-min.js',
+  './icon-120.png',
+  './icon-152.png',
+  './icon-180.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
-// Installation: Assets cachen
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())
   );
 });
 
-// Aktivierung: alte Caches löschen
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
@@ -23,22 +31,17 @@ self.addEventListener('activate', e => {
   );
 });
 
-// Fetch: Cache-first Strategie
 self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request).then(cached => {
       if(cached) return cached;
       return fetch(e.request).then(response => {
-        // Nur erfolgreiche Antworten cachen
-        if(!response || response.status !== 200 || response.type === 'opaque')
-          return response;
+        if(!response || response.status !== 200 || response.type === 'opaque') return response;
         const clone = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
         return response;
       }).catch(() => {
-        // Offline-Fallback: HTML zurückgeben
-        if(e.request.destination === 'document')
-          return caches.match('./uebungsheld_v3.html');
+        if(e.request.destination === 'document') return caches.match('./index.html');
       });
     })
   );

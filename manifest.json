@@ -2,7 +2,7 @@
   "name": "ÜbungsHeld",
   "short_name": "ÜbungsHeld",
   "description": "Motivations-App für Kinder zum Üben von Musikinstrumenten",
-  "start_url": "./uebungsheld_v3.html",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFF8F0",
@@ -27,6 +27,11 @@
       "type": "image/png"
     }
   ],
-  "categories": ["education", "kids", "music"],
-  "screenshots": []
+  "categories": [
+    "education",
+    "kids",
+    "music"
+  ],
+  "screenshots": [],
+  "scope": "./"
 }
